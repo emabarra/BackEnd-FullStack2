@@ -15,20 +15,26 @@ import lombok.Data;
 @Table(name = "usuarios")
 public class Usuarios {
 
-    @Id 
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id_usuario; 
+    private int id_usuarios; 
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private int rut_usuario;
 
+    @Column(nullable = true)
+    private String nombre_usuario, apellidos_usuario, correo_usuario, region_usuario, comuna_usuario;
+
     @Column(nullable = false)
-    private String nombre_usuario, apellidos_usuario, correo_usuario, region_usuario, comuna_usuario, username, password; 
+    private String username;
+
+    @Column(nullable = false)
+    private String password;
     
     @ManyToOne 
-    @JoinColumn(name = "id_tipoUsuario", nullable = false)
-    private TiposUsuarios tiposUsuarios;
+    @JoinColumn(name = "id_tipo_usuario", nullable = true)
+    private TiposUsuarios tiposUsuario;
     
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String direccion_usuario;
 }

@@ -17,7 +17,7 @@ public class TiposUsuarios extends RepresentationModel<TiposUsuarios>{
     
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private int id_tipoUsuario;
+    private int id_tipo_Usuario;
 
     @Column(nullable = false)
     private String categoria_usuario;
