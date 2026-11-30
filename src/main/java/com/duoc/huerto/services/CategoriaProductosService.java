@@ -147,4 +147,22 @@ public class CategoriaProductosService {
 
         return todosLosProductos;
     }
+
+    public String eliminarProducto(int idProducto) {
+    List<CategoriaProduto> categorias = categoriaProductoRepository.findAll();
+
+    for (CategoriaProduto categoria : categorias) {
+        if (categoria.getProductos() != null) {
+            boolean removido = categoria.getProductos().removeIf(p -> p.getId_productos() == idProducto);
+            if (removido) {
+                categoriaProductoRepository.save(categoria);
+                return "Producto eliminado correctamente.";
+            }
+        }
+    }
+
+    throw new ResponseStatusException(HttpStatus.NOT_FOUND, "No se ha encontrado el Producto con ID: " + idProducto);
+}
+
+    
 }
